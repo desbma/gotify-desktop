@@ -41,7 +41,7 @@
 - `src/main.rs`: entry point, event loop connecting WebSocket messages to desktop notifications
 - `src/config.rs`: TOML config parsing (server URL, token, notification settings, on-message commands)
 - `src/gotify.rs`: Gotify REST/WebSocket client (uses `ureq` for HTTP, `tungstenite` for WS)
-- `src/notif.rs`: Desktop notification display via `notify-rust` (D-Bus/zbus)
+- `src/notif.rs`: Desktop notification display (uses `zbus` for D-Bus on Unix except macOS, `notify-rust` elsewhere)
 - Error handling: `anyhow` for propagation, `thiserror` for typed errors, `backon` for retries
 
 ## Version control

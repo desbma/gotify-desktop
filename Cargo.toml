@@ -15,7 +15,6 @@ anyhow = { version = "1.0.104", default-features = false, features = ["std", "ba
 backon = { version = "1.6.0", default-features = false, features = ["std", "std-blocking-sleep"] }
 log = { version = "0.4.34", default-features = false, features = ["max_level_trace", "release_max_level_debug"] }
 mio = { version = "1.2.4", default-features = false, features = ["os-ext"] }
-notify-rust = { version = "4.18.2", default-features = false, features = ["async", "serde", "zbus"] }
 serde = { version = "1.0.229", default-features = false, features = ["std", "derive"] }
 serde_json = { version = "1.0.154", default-features = false, features = ["std"] }
 shlex = { version = "2.0.1", default-features = false, features = ["std"] }
@@ -26,6 +25,12 @@ tungstenite = { version = "0.30.0", default-features = false, features = ["nativ
 ureq = { version = "3.5.0", default-features = false, features = ["gzip", "native-tls"] }
 url = { version = "2.5.8", default-features = false, features = ["serde"] }
 xdg = { version = "3.0.0", default-features = false }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+zbus = { version = "6.5.0", default-features = false, features = ["default-rt"] }
+
+[target.'cfg(not(all(unix, not(target_os = "macos"))))'.dependencies]
+notify-rust = { version = "4.18.2", default-features = false }
 
 [lints.rust]
 # https://doc.rust-lang.org/rustc/lints/listing/allowed-by-default.html
